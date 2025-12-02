@@ -1,17 +1,18 @@
-import { NextFunction, Request, Response, Router } from "express";
-import { loggerMiddleware, validateBookMiddleware } from "./middlewares";
+import { Request, Response, Router } from "express";
 import { DATABASE_BOOKS } from "./database";
+import { BookService } from "./services/book-service";
+import prisma from "./lib/prisma";
+import { BookRepository } from "./repositories/book-repository";
+import { BookController } from "./controllers/book-controller";
 
 const router = Router();
 
-router.use(loggerMiddleware);
+const bookRepository = new BookRepository(prisma)
+const bookService = new BookService(bookRepository);
+const bookController = new BookController(bookService);
 
-router.post("/books", validateBookMiddleware,(req: Request, res: Response) => {
-  const book = req.body;
-  DATABASE_BOOKS.push(book);
 
-  res.status(201).json(book);
-});
+router.post("/books", (req: Request, res: Response) => bookController.createBook(req, res));
 
 router.get("/books", (req: Request, res: Response) => {
   const ano = Number(req.query.ano);

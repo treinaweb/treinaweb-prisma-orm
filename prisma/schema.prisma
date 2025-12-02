@@ -5,10 +5,19 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "mysql"
+}
+
+model Book {
+  id          String   @id @default(uuid())
+  title       String
+  isbn        String?  @unique
+  publishedAt Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
