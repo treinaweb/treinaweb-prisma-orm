@@ -20,4 +20,13 @@ model Book {
   publishedAt Int?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  publisherId String
+  publisher Publisher @relation(fields: [publisherId], references: [id])
+}
+
+model Publisher {
+  id String @id @default(uuid())
+  name String
+  createdAt DateTime @default(now())
+  books Book[]
 }

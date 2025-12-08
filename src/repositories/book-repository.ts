@@ -7,4 +7,26 @@ export class BookRepository {
     return await this.prisma.book.create({ data: book });
   }
 
+  async getAllBooks() {
+    return await this.prisma.book.findMany();
+  }
+
+  async getBookById(id: string) {
+    return await this.prisma.book.findUnique({
+      where: { id }
+    });
+  }
+
+  async updateBook(id: string, data: Prisma.BookUpdateInput) {
+    return await this.prisma.book.update({
+      where: { id },
+      data
+    })
+  }
+
+  async deleteBook(id: string) {
+    return await this.prisma.book.delete({
+      where: { id }
+    })
+  }
 }
