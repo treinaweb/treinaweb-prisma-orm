@@ -7,8 +7,8 @@ export class PublisherController {
   async createPublisher(req: Request, res: Response) {
     try {
       const publisherData = req.body;
-      const Publisher = await this.PublisherService.createPublisher(publisherData);
-      res.status(201).json(publisherData);
+      const publisher = await this.PublisherService.createPublisher(publisherData);
+      res.status(201).json(publisher);
     } catch (error) {
       res.status(500).json({ message: "Erro ao cadastrar Publisher", error});
     }
