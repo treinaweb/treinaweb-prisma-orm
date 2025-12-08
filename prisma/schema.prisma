@@ -22,6 +22,7 @@ model Book {
   updatedAt   DateTime  @updatedAt
   publisherId String
   publisher   Publisher @relation(fields: [publisherId], references: [id], onDelete: Cascade)
+  authors BookAuthor[]
 }
 
 model Publisher {
@@ -30,3 +31,22 @@ model Publisher {
   createdAt DateTime @default(now())
   books     Book[]
 }
+
+model Author {
+  id String @id @default(uuid())
+  name String
+  bio String?
+  books BookAuthor[]
+  createdAt DateTime @default(now())
+}
+
+model BookAuthor {
+  book Book @relation(fields: [bookId], references: [id])
+  bookId String
+  author Author @relation(fields: [authorId], references: [id])
+  authorId String
+
+  @@id([bookId, authorId])
+}
+
+
