@@ -6,6 +6,9 @@ import { BookController } from "./controllers/book-controller";
 import { PublisherRepository } from "./repositories/publisher-repository";
 import { PublisherService } from "./services/publisher-service";
 import { PublisherController } from "./controllers/publisher-controller";
+import { AuthorRepository } from "./repositories/author-repository";
+import { AuthorService } from "./services/author-service";
+import { AuthorController } from "./controllers/author-controller";
 
 const router = Router();
 
@@ -31,5 +34,15 @@ router.get("/publisher", (req: Request, res: Response) => publisherController.ge
 router.get("/publisher/:id",(req: Request, res: Response) => publisherController.getPublishersById(req, res));
 router.put("/publisher/:id",(req: Request, res: Response) => publisherController.updatePublisher(req, res));
 router.delete("/publisher/:id",(req: Request, res: Response) => publisherController.deletePublisher(req, res));
+
+// Rotas Author
+const authorRepository = new AuthorRepository(prisma);
+const authorService = new AuthorService(authorRepository);
+const authorController = new AuthorController(authorService);
+
+router.post("/author", (req: Request, res: Response) => authorController.createAuthor(req, res));
+router.get("/author", (req: Request, res: Response) => authorController.getAllAuthors(req, res));
+
+
 
 export default router;
