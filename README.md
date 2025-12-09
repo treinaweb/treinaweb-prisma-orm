@@ -2,8 +2,10 @@
 
 | Commit | Link |
 | :-- | :-- |
-| Rotas com Express | [Download](https://github.com/treinaweb/treinaweb-express-api-rest/archive/13d7e11a1e020587aac5ebb0f6616792d39c4add.zip) |
-| CRUD | [Download](https://github.com/treinaweb/treinaweb-express-api-rest/archive/b1f85fd3daa564b11b37ca8a9e83a4a00e7f0deb.zip) |
-| Utilizando query params | [Download](https://github.com/treinaweb/treinaweb-express-api-rest/archive/6c222c219ed9440961b362510e77415fc087b12c.zip) |
-| Utilizando middlewares | [Download](https://github.com/treinaweb/treinaweb-express-api-rest/archive/30fb3a6bf1b22f14c99e5c5dae6ee3214fedb98a.zip) |
-| Ajustes finais | [Download](https://github.com/treinaweb/treinaweb-express-api-rest/archive/55e9d59f35b0f1843c8905187b7f684df037d3d2.zip) |
+| core: add prisma | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/acf3ab7a0ca5164a20e498bde7e9ed0a38b2319f.zip) |
+| feat: book create | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/78dc5d7b4b48b474206932abfb712463b63b0987.zip) |
+| feat: add publisher | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/f6d79e36b78c0e30e83b742916b554115ca462b8.zip) |
+| feat: crud publisher | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/e89910960c2b85f418a18a6373d3761a58705e68.zip) |
+| feat: add eager load | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/d77d816aa50a61a63ef4f6f2d549b3e30bfa6b11.zip) |
+| feat: add authors table | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/8345d2138a61358d28ea2eb848ba0219f40df73c.zip) |
+| add author create/find all | [Download](https://github.com/treinaweb/treinaweb-prisma-orm/archive/5a5ef8f70dc72c0e14ab50784df09e22494c812e.zip) |

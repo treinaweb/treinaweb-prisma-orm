@@ -12,9 +12,15 @@ export class BookRepository {
 
   async getAllBooks() {
     return await this.prisma.book.findMany({
-      include: { publisher: { select: { name: true } } },
+      include: { 
+        publisher: { select: { name: true } },
+        authors: {
+          include: { author: { select: { id: true, name: true } } }
+        }
+      },
     });
   }
+
 
   async getBookById(id: string) {
     return await this.prisma.book.findUnique({

@@ -12,7 +12,11 @@ export class AuthorRepository {
 
   async getAllAuthors() {
     return await this.prisma.author.findMany({
-      include: { books: true},
+      include: {
+        books: {
+          include: { book: { select: { title: true, isbn: true, id: true } } },
+        },
+      },
     });
   }
 }
